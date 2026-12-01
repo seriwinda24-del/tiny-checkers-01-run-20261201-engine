@@ -43,11 +43,11 @@ def ev(b,s):
  t=0
  for q,p in enumerate(b):
   if p==1:t+=100+8*R[q]+(5 if R[q]==0 else 0)+(3 if 1<C[q]<6 else 0)
-  elif p==2:t+=300+(6 if 2<R[q]<6 and 1<C[q]<6 else 0)
+  elif p==2:t+=300
   elif p==3:t-=100+8*(7-R[q])+(5 if R[q]==7 else 0)+(3 if 1<C[q]<6 else 0)
-  elif p==4:t-=300+(6 if 2<R[q]<6 and 1<C[q]<6 else 0)
+  elif p==4:t-=300
  return t*s
-TT={};K={};N=[0];LIM=30000
+TT={};K={};H2={};N=[0];LIM=30000
 class Ab(Exception):pass
 def do(b,m,s):
  pa,cp=m;st=pa[0];e=pa[-1];p=b[st];b[st]=0;vs=[]
@@ -86,7 +86,7 @@ def sr(b,s,d,a,be,pl):
  ms=gen(b,s)
  if not ms:return -9999+pl
  if d<=0:return qs(b,s,a,be,pl)
- ms.sort(key=lambda m:-len(m[1]))
+ ms.sort(key=lambda m:(-len(m[1]),-H2.get(m,0)))
  if e and e[3] in ms:ms.remove(e[3]);ms.insert(0,e[3])
  kk=K.get(pl)
  if kk and kk in ms:ms.remove(kk);ms.insert(0,kk)
@@ -95,7 +95,7 @@ def sr(b,s,d,a,be,pl):
   p,vs=do(b,m,s);v=-sr(b,-s,d-1,-be,-a,pl+1);un(b,m,s,p,vs)
   if v>bv:bv=v;bm=m
   if v>a:a=v
-  if a>=be:K[pl]=m;break
+  if a>=be:K[pl]=m;H2[m]=H2.get(m,0)+d*d;break
  TT[k]=(d,0 if o<bv<be else 1 if bv>=be else 2,bv,bm)
  return bv
 def nm(q):return "abcdefgh"[C[q]]+str(R[q]+1)
@@ -105,7 +105,7 @@ def choose(b,s,legal,H):
  if len(ms)==1:return st(ms[0])
  N[0]=0;sc=[(0,ms[0])]
  try:
-  for d in (3,5,7,9,11,13):
+  for d in (3,5,7,9,11):
    a=-10**9;sc2=[]
    for m in ms:
     p,vs=do(b,m,s);v=-sr(b,-s,d-1,-10**9,-a,1);un(b,m,s,p,vs)
